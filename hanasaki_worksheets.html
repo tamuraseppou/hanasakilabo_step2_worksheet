@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="light" style=""><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>花咲きらぼ STEP2 ワークシートテンプレート集</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@300;400;700&amp;family=Zen+Maru+Gothic:wght@400;700&amp;display=swap" rel="stylesheet">
+    <style>
+      /* カラーパレット */
+      :root {
+        --pink-primary: #ff69b4; /* ホットピンク */
+        --pink-light: #fff0f5; /* ラベンダーブラッシュ */
+        --pink-bg: #ffe6f0; /* 背景用 */
+        --pink-medium: #ffb3d9; /* ボーダー用 */
+        --pink-dark: #ff1493; /* 文字強調用 */
+        --text-color: #444;
+        --paper-shadow: 0 4px 15px rgba(255, 105, 180, 0.15);
+      }
+
+      body {
+        font-family: 'Zen Maru Gothic', 'M PLUS Rounded 1c', sans-serif;
+        background: linear-gradient(135deg, #fff, var(--pink-bg));
+        color: var(--text-color);
+        margin: 0;
+        padding: 40px 20px;
+        line-height: 1.6;
+      }
+
+      /* コンテナ設定 */
+      .container {
+        max-width: 210mm; /* A4幅 */
+        margin: 0 auto;
+      }
+
+      /* タイポグラフィ */
+      h1 {
+        color: var(--pink-dark);
+        border-bottom: 3px solid var(--pink-medium);
+        padding-bottom: 10px;
+        font-size: 24px;
+        margin-bottom: 20px;
+      }
+
+      h2 {
+        color: #fff;
+        background: var(--pink-primary);
+        padding: 10px 15px;
+        border-radius: 8px;
+        font-size: 18px;
+        margin-top: 0;
+        margin-bottom: 20px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      }
+
+      h3 {
+        color: var(--pink-dark);
+        border-left: 5px solid var(--pink-medium);
+        padding-left: 10px;
+        font-size: 16px;
+        margin-top: 25px;
+        margin-bottom: 10px;
+      }
+
+      p {
+        font-size: 14px;
+        margin-bottom: 10px;
+      }
+
+      /* シートスタイル */
+      .sheet {
+        background: white;
+        padding: 40px; /* A4の余白を意識 */
+        margin-bottom: 40px;
+        border-radius: 12px;
+        box-shadow: var(--paper-shadow);
+        border: 1px solid white;
+        position: relative;
+        page-break-before: always;
+        min-height: 297mm; /* A4高さ */
+        box-sizing: border-box;
+      }
+
+      /* 最初のシート（表紙・目次）は改ページしない */
+      #cover,
+      #toc {
+        page-break-before: auto;
+        min-height: auto;
+      }
+
+      /* フォーム要素 */
+      input[type='text'],
+      input[type='date'],
+      input[type='number'],
+      textarea,
+      select {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid var(--pink-medium);
+        border-radius: 6px;
+        font-family: inherit;
+        font-size: 14px;
+        box-sizing: border-box;
+        background-color: #fffbfc; /* ほんのりピンク */
+        margin-bottom: 10px;
+        transition: all 0.3s ease;
+      }
+
+      input:focus,
+      textarea:focus {
+        outline: none;
+        border-color: var(--pink-primary);
+        background-color: #fff;
+        box-shadow: 0 0 0 3px rgba(255, 105, 180, 0.2);
+      }
+
+      textarea {
+        resize: vertical;
+        min-height: 80px;
+      }
+
+      /* テーブルスタイル */
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 15px;
+        font-size: 14px;
+      }
+
+      th,
+      td {
+        border: 1px solid var(--pink-medium);
+        padding: 8px;
+        vertical-align: top;
+      }
+
+      th {
+        background-color: var(--pink-light);
+        color: var(--pink-dark);
+        font-weight: bold;
+        text-align: center;
+        white-space: nowrap;
+      }
+
+      /* チェックボックス・ラジオボタン */
+      .checkbox-group,
+      .radio-group {
+        margin-bottom: 10px;
+      }
+
+      .checkbox-label,
+      .radio-label {
+        display: flex;
+        align-items: center;
+        margin-bottom: 8px;
+        cursor: pointer;
+      }
+
+      input[type='checkbox'],
+      input[type='radio'] {
+        width: auto;
+        margin-right: 10px;
+        accent-color: var(--pink-primary);
+        cursor: pointer;
+      }
+
+      /* ボタン */
+      .controls {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        display: flex;
+        gap: 10px;
+        z-index: 1000;
+      }
+
+      .btn {
+        background: var(--pink-primary);
+        color: white;
+        border: none;
+        padding: 12px 24px;
+        border-radius: 30px;
+        font-weight: bold;
+        cursor: pointer;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        transition:
+          transform 0.2s,
+          background 0.2s;
+        font-family: inherit;
+      }
+
+      .btn:hover {
+        transform: translateY(-2px);
+        background: var(--pink-dark);
+      }
+
+      .btn-secondary {
+        background: white;
+        color: var(--pink-primary);
+        border: 2px solid var(--pink-primary);
+      }
+
+      .btn-secondary:hover {
+        background: var(--pink-light);
+      }
+
+      /* 目次リンク */
+      .toc-list {
+        list-style: none;
+        padding: 0;
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 15px;
+      }
+
+      .toc-item a {
+        display: block;
+        padding: 15px;
+        background: white;
+        border: 1px solid var(--pink-medium);
+        border-radius: 8px;
+        text-decoration: none;
+        color: var(--pink-dark);
+        font-weight: bold;
+        transition: all 0.2s;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+      }
+
+      .toc-item a:hover {
+        background: var(--pink-light);
+        transform: translateY(-2px);
+        box-shadow: 0 5px 10px rgba(255, 105, 180, 0.2);
+      }
+
+      .toc-week {
+        font-size: 12px;
+        color: #888;
+        display: block;
+        margin-bottom: 4px;
+      }
+
+      /* ユーティリティ */
+      .note {
+        font-size: 12px;
+        color: #888;
+        background: #f9f9f9;
+        padding: 10px;
+        border-radius: 6px;
+        margin-bottom: 15px;
+      }
+
+      .sheet-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        margin-bottom: 20px;
+        border-bottom: 2px solid var(--pink-medium);
+        padding-bottom: 10px;
+      }
+
+      .sheet-meta {
+        text-align: right;
+        font-size: 12px;
+      }
+
+      .week-badge {
+        background: var(--pink-primary);
+        color: white;
+        padding: 4px 10px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: bold;
+        margin-bottom: 5px;
+        display: inline-block;
+      }
+
+      /* 印刷設定 */
+      @media print {
+        body {
+          background: none;
+          padding: 0;
+        }
+        .container {
+          width: 100%;
+          max-width: none;
+          margin: 0;
+        }
+        .controls,
+        .no-print {
+          display: none !important;
+        }
+        .sheet {
+          box-shadow: none;
+          margin: 0;
+          border: none;
+          border-radius: 0;
+          padding: 0; /* ブラウザの印刷設定に委ねる */
+          page-break-before: always;
+          min-height: auto; /* 高さを強制しない */
+        }
+        #cover,
+        #toc {
+          page-break-before: auto;
+        }
+        input,
+        textarea {
+          border: 1px solid #ccc;
+          background-color: white !important;
+          resize: none;
+        }
+        h2 {
+          color: #000;
+          border: 1px solid #ccc;
+          background: #f0f0f0;
+          -webkit-print-color-adjust: exact;
+        }
+        /* 最初のページでの余計な改ページ防止 */
+        .sheet:first-child {
+          page-break-before: auto;
+        }
+      }
+    </style>
+  </head>
+  <body style="">
+    <div class="controls no-print">
+      <button class="btn" onclick="window.print()">🖨️ 印刷する</button>
+    </div>
+
+    <div class="container">
+      <!-- 表紙 -->
+      <section id="cover" class="sheet">
+        <div style="text-align: center; padding: 50px 0">
+          <div style="font-size: 80px; margin-bottom: 20px">🌸</div>
+          <h1 style="font-size: 32px; border: none; margin-bottom: 10px">花咲きらぼ STEP2</h1>
+          <h2 style="background: none; color: var(--pink-dark); box-shadow: none; font-size: 24px">
+            2ヶ月間 ワークシートテンプレート集
+          </h2>
+          <p>
+            このシートは、あなたの「書で生きる」覚悟と実践を支えるためのツールです。<br>
+            PCで直接入力し、印刷して活用してください。（入力内容は自動保存されます）
+          </p>
+
+          <div style="max-width: 500px; margin: 40px auto; text-align: left">
+            <label>お名前</label>
+            <input type="text" id="user_name" placeholder="お名前を入力">
+
+            <label>開始日</label>
+            <input type="date" id="start_date">
+          </div>
+        </div>
+      </section>
+
+      <!-- 目次 -->
+      <section id="toc" class="sheet">
+        <h1>目次</h1>
+        <ul class="toc-list">
+          <li class="toc-item">
+            <a href="#sheet1"><span class="toc-week">Week 1</span>時間設計シート</a>
+          </li>
+          <li class="toc-item">
+            <a href="#sheet2"><span class="toc-week">Week 2</span>時間設計修正シート</a>
+          </li>
+          <li class="toc-item">
+            <a href="#sheet3"><span class="toc-week">Week 3</span>価格説明シート</a>
+          </li>
+          <li class="toc-item">
+            <a href="#sheet4"><span class="toc-week">Week 3</span>自分の書の価値言語化シート</a>
+          </li>
+          <li class="toc-item">
+            <a href="#sheet5"><span class="toc-week">Week 4</span>セルフブランディングシート</a>
+          </li>
+          <li class="toc-item">
+            <a href="#sheet6"><span class="toc-week">Week 4</span>プロフィール作成シート</a>
+          </li>
+          <li class="toc-item">
+            <a href="#sheet7"><span class="toc-week">Week 5</span>オンライン導線設計シート</a>
+          </li>
+          <li class="toc-item">
+            <a href="#sheet8"><span class="toc-week">Week 5</span>発信コンテンツリスト</a>
+          </li>
+          <li class="toc-item">
+            <a href="#sheet9"><span class="toc-week">Week 6</span>週次スケジュールテンプレート</a>
+          </li>
+          <li class="toc-item">
+            <a href="#sheet10"><span class="toc-week">Week 6</span>月次ルーティンシート</a>
+          </li>
+          <li class="toc-item">
+            <a href="#sheet11"><span class="toc-week">Week 7</span>命名書チェックリスト</a>
+          </li>
+          <li class="toc-item">
+            <a href="#sheet12"><span class="toc-week">Week 7</span>月15点販売計画書</a>
+          </li>
+          <li class="toc-item">
+            <a href="#sheet13"><span class="toc-week">Week 8</span>2ヶ月間学び総まとめシート</a>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Sheet 1 -->
+      <section id="sheet1" class="sheet">
+        <div class="sheet-header">
+          <div>
+            <span class="week-badge">Week 1</span>
+            <h1 style="margin: 0; border: none">時間設計シート</h1>
+          </div>
+          <div class="sheet-meta">
+            記入日: <input type="date" id="s1_date" style="width: auto; display: inline-block"><br>
+            氏名: <input type="text" id="s1_name" style="width: 150px; display: inline-block">
+          </div>
+        </div>
+
+        <div class="note">
+          💡 使い方：完璧な計画は不要です。「これなら絶対できる」という小さな一歩を設計しましょう。
+        </div>
+
+        <h3>1. 現状を知る 3つの問い</h3>
+        <label>Q1. 今のあなたにとって「書の時間」は、生活の中でどんな位置にありますか？</label>
+        <textarea id="s1_q1"></textarea>
+
+        <label>Q2. 本当は書に一番力を注ぎたいのに、使えていない理由（構造）は何ですか？</label>
+        <textarea id="s1_q2"></textarea>
+
+        <label>Q3. この2ヶ月が終わったとき、どんな状態なら「最高」ですか？</label>
+        <textarea id="s1_q3"></textarea>
+
+        <h3>2. 時間設計ワーク</h3>
+        <p>1日の中で「すでに止まっている時間」を探し、そこに書を置きます。</p>
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 30%">① 止まっている時間<br><small>(例: 朝家族が起きる前)</small></th>
+              <th style="width: 20%">② 置ける分数<br><small>(3分でもOK)</small></th>
+              <th style="width: 50%">③ やる内容<br><small>(ハードルを極限まで下げる)</small></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><input type="text" id="s1_w1_t1"></td>
+              <td><input type="text" id="s1_w1_t2"></td>
+              <td><input type="text" id="s1_w1_t3"></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3>3. 実践宣言</h3>
+        <div style="
+            border: 3px dashed var(--pink-primary);
+            padding: 20px;
+            border-radius: 10px;
+            background-color: var(--pink-light);
+            text-align: center;
+          ">
+          <p style="font-weight: bold; font-size: 18px; color: var(--pink-dark)">私の約束</p>
+          私は、
+          <input type="text" id="s1_d_day" style="width: 100px; display: inline-block" placeholder="○曜日"> の
+          <input type="text" id="s1_d_time" style="width: 100px; display: inline-block" placeholder="○時"> に、<br>
+          <input type="number" id="s1_d_min" style="width: 80px; display: inline-block"> 分、
+          <input type="text" id="s1_d_act" style="width: 200px; display: inline-block" placeholder="〇〇">
+          をやります。
+        </div>
+      </section>
+
+      <!-- Sheet 2 -->
+      <section id="sheet2" class="sheet">
+        <div class="sheet-header">
+          <div>
+            <span class="week-badge">Week 2</span>
+            <h1 style="margin: 0; border: none">時間設計修正シート</h1>
+          </div>
+          <div class="sheet-meta">記入日: <input type="date" id="s2_date" style="width: auto"></div>
+        </div>
+
+        <div class="note">💡 責めずに「事実」を見る時間です。できなかった＝設計が合わなかっただけです。</div>
+
+        <h3>1. 1週間の実践記録</h3>
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 10%">曜日</th>
+              <th style="width: 15%">結果</th>
+              <th>理由 / 気づき / 障害になったもの</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>月</td>
+              <td>
+                <label><input type="checkbox" id="s2_mon_ok"> できた</label>
+              </td>
+              <td><input type="text" id="s2_mon_note"></td>
+            </tr>
+            <tr>
+              <td>火</td>
+              <td>
+                <label><input type="checkbox" id="s2_tue_ok"> できた</label>
+              </td>
+              <td><input type="text" id="s2_tue_note"></td>
+            </tr>
+            <tr>
+              <td>水</td>
+              <td>
+                <label><input type="checkbox" id="s2_wed_ok"> できた</label>
+              </td>
+              <td><input type="text" id="s2_wed_note"></td>
+            </tr>
+            <tr>
+              <td>木</td>
+              <td>
+                <label><input type="checkbox" id="s2_thu_ok"> できた</label>
+              </td>
+              <td><input type="text" id="s2_thu_note"></td>
+            </tr>
+            <tr>
+              <td>金</td>
+              <td>
+                <label><input type="checkbox" id="s2_fri_ok"> できた</label>
+              </td>
+              <td><input type="text" id="s2_fri_note"></td>
+            </tr>
+            <tr>
+              <td>土</td>
+              <td>
+                <label><input type="checkbox" id="s2_sat_ok"> できた</label>
+              </td>
+              <td><input type="text" id="s2_sat_note"></td>
+            </tr>
+            <tr>
+              <td>日</td>
+              <td>
+                <label><input type="checkbox" id="s2_sun_ok"> できた</label>
+              </td>
+              <td><input type="text" id="s2_sun_note"></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3>2. 分析と修正</h3>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px">
+          <div>
+            <label>うまくいかなかった原因（複数選択）</label>
+            <div class="checkbox-group">
+              <label class="checkbox-label"><input type="checkbox" id="s2_c1"> 時間設定に無理があった</label>
+              <label class="checkbox-label"><input type="checkbox" id="s2_c2"> 道具を出すのが面倒だった</label>
+              <label class="checkbox-label"><input type="checkbox" id="s2_c3"> 家族や仕事の割り込み</label>
+              <label class="checkbox-label"><input type="checkbox" id="s2_c4"> スマホを見てしまった</label>
+              <label class="checkbox-label"><input type="checkbox" id="s2_c5"> 気分が乗らなかった</label>
+            </div>
+          </div>
+          <div>
+            <label>次の一手（どう設計を変える？）</label>
+            <textarea id="s2_fix" placeholder="例：道具を出しっぱなしにする、時間を朝に変える"></textarea>
+          </div>
+        </div>
+
+        <h3>3. 修正した宣言</h3>
+        <input type="text" id="s2_new_dec" placeholder="新しい約束をここに書いてください">
+      </section>
+
+      <!-- Sheet 3 -->
+      <section id="sheet3" class="sheet">
+        <div class="sheet-header">
+          <div>
+            <span class="week-badge">Week 3</span>
+            <h1 style="margin: 0; border: none">価格説明シート</h1>
+          </div>
+          <div class="sheet-meta">記入日: <input type="date" id="s3_date" style="width: auto"></div>
+        </div>
+
+        <div class="note">💡 安売りは、技術の低下を招きます。自信を持って価値を伝えるための準備です。</div>
+
+        <h3>1. 命名書 12,000円以上の根拠</h3>
+        <label>目に見える価値（材料費、額装、梱包材など）</label>
+        <textarea id="s3_v1"></textarea>
+
+        <label>目に見えない価値（技術習得の時間、デザイン考案、想い、祈り）</label>
+        <textarea id="s3_v2"></textarea>
+
+        <label>プロとしての納品品質（検品、ミス対応、責任）</label>
+        <textarea id="s3_v3"></textarea>
+
+        <h3>2. 価格説明トーク</h3>
+        <label>お客様に「価格」を聞かれたとき、どう伝えますか？（30秒程度で話せる内容）</label>
+        <textarea id="s3_talk" placeholder="この価格には、一生飾っていただける品質と、お子様の未来への願いを込めた完全オーダーメイドの制作費が含まれています..."></textarea>
+
+        <h3>3. よくある質問（FAQ）への回答</h3>
+        <table>
+          <tbody><tr>
+            <th style="width: 30%">質問・心の声</th>
+            <th>回答準備</th>
+          </tr>
+          <tr>
+            <td>「ちょっと高いですね…」</td>
+            <td><input type="text" id="s3_q1"></td>
+          </tr>
+          <tr>
+            <td>「ネットでもっと安い店ありますよね？」</td>
+            <td><input type="text" id="s3_q2"></td>
+          </tr>
+          <tr>
+            <td>「納期はどれくらい？」</td>
+            <td><input type="text" id="s3_q3"></td>
+          </tr>
+        </tbody></table>
+      </section>
+
+      <!-- Sheet 4 -->
+      <section id="sheet4" class="sheet">
+        <div class="sheet-header">
+          <div>
+            <span class="week-badge">Week 3</span>
+            <h1 style="margin: 0; border: none">自分の書の価値言語化</h1>
+          </div>
+          <div class="sheet-meta">記入日: <input type="date" id="s4_date" style="width: auto"></div>
+        </div>
+
+        <h3>1. あなたの書の特徴 3つ</h3>
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 10%">No.</th>
+              <th style="width: 30%">特徴（キーワード）</th>
+              <th>根拠・具体例</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="text-align: center">1</td>
+              <td><input type="text" id="s4_f1_k"></td>
+              <td><input type="text" id="s4_f1_d"></td>
+            </tr>
+            <tr>
+              <td style="text-align: center">2</td>
+              <td><input type="text" id="s4_f2_k"></td>
+              <td><input type="text" id="s4_f2_d"></td>
+            </tr>
+            <tr>
+              <td style="text-align: center">3</td>
+              <td><input type="text" id="s4_f3_k"></td>
+              <td><input type="text" id="s4_f3_d"></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3>2. お客様に届ける3つの価値</h3>
+        <label>感情価値（どんな気持ちになれる？）</label>
+        <textarea id="s4_v_emo" placeholder="例：見るたびに生まれた日の感動を思い出せる、親子の絆を感じる"></textarea>
+
+        <label>機能価値（どう役に立つ？）</label>
+        <textarea id="s4_v_func" placeholder="例：インテリアとしてリビングになじむ、色褪せない"></textarea>
+
+        <label>意味価値（どんな意味がある？）</label>
+        <textarea id="s4_v_mean" placeholder="例：我が子への最初で最高の贈り物"></textarea>
+
+        <h3>3. 一言キャッチコピー</h3>
+        <label>あなたは何屋さんですか？一言でいうと？</label>
+        <input type="text" id="s4_catch" style="font-size: 18px; font-weight: bold; padding: 15px">
+      </section>
+
+      <!-- Sheet 5 -->
+      <section id="sheet5" class="sheet">
+        <div class="sheet-header">
+          <div>
+            <span class="week-badge">Week 4</span>
+            <h1 style="margin: 0; border: none">セルフブランディング</h1>
+          </div>
+          <div class="sheet-meta">記入日: <input type="date" id="s5_date" style="width: auto"></div>
+        </div>
+
+        <h3>1. WHO（誰に届けたいか）</h3>
+        <table>
+          <tbody><tr>
+            <th>基本属性</th>
+            <td><input type="text" id="s5_w1" placeholder="30代女性、新米ママなど"></td>
+          </tr>
+          <tr>
+            <th>今の悩み・状況</th>
+            <td><input type="text" id="s5_w2" placeholder="育児で忙しい、スマホ写真ばかりで形に残せていない"></td>
+          </tr>
+          <tr>
+            <th>理想の未来</th>
+            <td><input type="text" id="s5_w3" placeholder="丁寧な暮らしがしたい、子供の節目を大切にしたい"></td>
+          </tr>
+        </tbody></table>
+
+        <h3>2. WHAT（何を届けるか）</h3>
+        <label>提供する価値・約束</label>
+        <textarea id="s5_what1"></textarea>
+        <label>あえて「やらない」こと（ポリシー）</label>
+        <textarea id="s5_what2" placeholder="例：キャラクターものは書かない、安売りはしない"></textarea>
+
+        <h3>3. HOW（どう見せるか：世界観）</h3>
+        <label>キーワード（例：上品、力強い、モダン、温かい）</label>
+        <input type="text" id="s5_how1">
+        <label>ビジュアルイメージ（色味、写真の雰囲気）</label>
+        <textarea id="s5_how2"></textarea>
+      </section>
+
+      <!-- Sheet 6 -->
+      <section id="sheet6" class="sheet">
+        <div class="sheet-header">
+          <div>
+            <span class="week-badge">Week 4</span>
+            <h1 style="margin: 0; border: none">プロフィール作成</h1>
+          </div>
+          <div class="sheet-meta">記入日: <input type="date" id="s6_date" style="width: auto"></div>
+        </div>
+
+        <h3>1. 素材出し</h3>
+        <label>使命・想い（なぜ書くのか）</label>
+        <textarea id="s6_m1"></textarea>
+        <label>実績・信頼（師範、受賞歴、指導歴など）</label>
+        <textarea id="s6_m2"></textarea>
+
+        <h3>2. 発信の軸（Instagram等）</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>軸①</th>
+              <th>軸②</th>
+              <th>軸③</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><input type="text" id="s6_a1_t" placeholder="テーマ名"></td>
+              <td><input type="text" id="s6_a2_t" placeholder="テーマ名"></td>
+              <td><input type="text" id="s6_a3_t" placeholder="テーマ名"></td>
+            </tr>
+            <tr>
+              <td><textarea id="s6_a1_c" placeholder="内容例"></textarea></td>
+              <td><textarea id="s6_a2_c" placeholder="内容例"></textarea></td>
+              <td><textarea id="s6_a3_c" placeholder="内容例"></textarea></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3>3. プロフィール文（清書）</h3>
+        <div class="note">スマホで見やすいよう、適度に改行を入れて300文字程度でまとめましょう。</div>
+        <textarea id="s6_final" style="height: 200px"></textarea>
+      </section>
+
+      <!-- Sheet 7 -->
+      <section id="sheet7" class="sheet">
+        <div class="sheet-header">
+          <div>
+            <span class="week-badge">Week 5</span>
+            <h1 style="margin: 0; border: none">オンライン導線設計</h1>
+          </div>
+          <div class="sheet-meta">記入日: <input type="date" id="s7_date" style="width: auto"></div>
+        </div>
+
+        <h3>1. 現状の導線チェック</h3>
+        <textarea id="s7_check" placeholder="作品を見てから購入するまでの流れで、わかりにくい点は？"></textarea>
+
+        <h3>2. プロフィール欄設計（Instagram）</h3>
+        <table>
+          <tbody><tr>
+            <th style="width: 30%">名前（検索用ワード含む）</th>
+            <td><input type="text" id="s7_p1"></td>
+          </tr>
+          <tr>
+            <th>肩書き</th>
+            <td><input type="text" id="s7_p2"></td>
+          </tr>
+          <tr>
+            <th>提供価値（誰の何になる？）</th>
+            <td><textarea id="s7_p3" rows="3"></textarea></td>
+          </tr>
+          <tr>
+            <th>CTA（行動喚起）</th>
+            <td><input type="text" id="s7_p4" placeholder="オーダーはこちら▼"></td>
+          </tr>
+          <tr>
+            <th>リンク先</th>
+            <td><input type="text" id="s7_p5" placeholder="公式LINE / BASEなど"></td>
+          </tr>
+        </tbody></table>
+
+        <h3>3. 今すぐやる改善ポイント 3つ</h3>
+        <div class="checkbox-group">
+          <label class="checkbox-label"><input type="checkbox" id="s7_do1_c"> <input type="text" id="s7_do1" placeholder="改善アクション1"></label>
+          <label class="checkbox-label"><input type="checkbox" id="s7_do2_c"> <input type="text" id="s7_do2" placeholder="改善アクション2"></label>
+          <label class="checkbox-label"><input type="checkbox" id="s7_do3_c"> <input type="text" id="s7_do3" placeholder="改善アクション3"></label>
+        </div>
+      </section>
+
+      <!-- Sheet 8 -->
+      <section id="sheet8" class="sheet">
+        <div class="sheet-header">
+          <div>
+            <span class="week-badge">Week 5</span>
+            <h1 style="margin: 0; border: none">発信コンテンツリスト</h1>
+          </div>
+          <div class="sheet-meta">記入日: <input type="date" id="s8_date" style="width: auto"></div>
+        </div>
+
+        <h3>1. 投稿テーマ 10選</h3>
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 10%">No.</th>
+              <th>テーマカテゴリ</th>
+              <th>タイトル案</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td><input type="text" id="s8_t1_c"></td>
+              <td><input type="text" id="s8_t1_t"></td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td><input type="text" id="s8_t2_c"></td>
+              <td><input type="text" id="s8_t2_t"></td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td><input type="text" id="s8_t3_c"></td>
+              <td><input type="text" id="s8_t3_t"></td>
+            </tr>
+            <tr>
+              <td>4</td>
+              <td><input type="text" id="s8_t4_c"></td>
+              <td><input type="text" id="s8_t4_t"></td>
+            </tr>
+            <tr>
+              <td>5</td>
+              <td><input type="text" id="s8_t5_c"></td>
+              <td><input type="text" id="s8_t5_t"></td>
+            </tr>
+            <tr>
+              <td>6</td>
+              <td><input type="text" id="s8_t6_c"></td>
+              <td><input type="text" id="s8_t6_t"></td>
+            </tr>
+            <tr>
+              <td>7</td>
+              <td><input type="text" id="s8_t7_c"></td>
+              <td><input type="text" id="s8_t7_t"></td>
+            </tr>
+            <tr>
+              <td>8</td>
+              <td><input type="text" id="s8_t8_c"></td>
+              <td><input type="text" id="s8_t8_t"></td>
+            </tr>
+            <tr>
+              <td>9</td>
+              <td><input type="text" id="s8_t9_c"></td>
+              <td><input type="text" id="s8_t9_t"></td>
+            </tr>
+            <tr>
+              <td>10</td>
+              <td><input type="text" id="s8_t10_c"></td>
+              <td><input type="text" id="s8_t10_t"></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3>2. ストーリーズ &amp; ハイライト</h3>
+        <label>ストーリーズの定番ネタ</label>
+        <textarea id="s8_stories" placeholder="制作風景、梱包動画、お客様の声、日常の気づき..."></textarea>
+
+        <label>必ず設置するハイライト3つ</label>
+        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px">
+          <input type="text" id="s8_hl1" placeholder="①自己紹介">
+          <input type="text" id="s8_hl2" placeholder="②メニュー・価格">
+          <input type="text" id="s8_hl3" placeholder="③お客様の声">
+        </div>
+      </section>
+
+      <!-- Sheet 9 -->
+      <section id="sheet9" class="sheet">
+        <div class="sheet-header">
+          <div>
+            <span class="week-badge">Week 6</span>
+            <h1 style="margin: 0; border: none">週次スケジュール</h1>
+          </div>
+          <div class="sheet-meta">記入日: <input type="date" id="s9_date" style="width: auto"></div>
+        </div>
+
+        <div class="note">💡 制作時間、発信時間、家族時間を色分けするイメージで書き込みましょう。</div>
+
+        <h3>1. タイムブロック</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>時間</th>
+              <th>月</th>
+              <th>火</th>
+              <th>水</th>
+              <th>木</th>
+              <th>金</th>
+              <th>土</th>
+              <th>日</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>朝</td>
+              <td><input type="text" id="s9_mon_m"></td>
+              <td><input type="text" id="s9_tue_m"></td>
+              <td><input type="text" id="s9_wed_m"></td>
+              <td><input type="text" id="s9_thu_m"></td>
+              <td><input type="text" id="s9_fri_m"></td>
+              <td><input type="text" id="s9_sat_m"></td>
+              <td><input type="text" id="s9_sun_m"></td>
+            </tr>
+            <tr>
+              <td>昼</td>
+              <td><input type="text" id="s9_mon_d"></td>
+              <td><input type="text" id="s9_tue_d"></td>
+              <td><input type="text" id="s9_wed_d"></td>
+              <td><input type="text" id="s9_thu_d"></td>
+              <td><input type="text" id="s9_fri_d"></td>
+              <td><input type="text" id="s9_sat_d"></td>
+              <td><input type="text" id="s9_sun_d"></td>
+            </tr>
+            <tr>
+              <td>夜</td>
+              <td><input type="text" id="s9_mon_n"></td>
+              <td><input type="text" id="s9_tue_n"></td>
+              <td><input type="text" id="s9_wed_n"></td>
+              <td><input type="text" id="s9_thu_n"></td>
+              <td><input type="text" id="s9_fri_n"></td>
+              <td><input type="text" id="s9_sat_n"></td>
+              <td><input type="text" id="s9_sun_n"></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3>2. バッファ（予備時間）の設定</h3>
+        <textarea id="s9_buffer" placeholder="予定通りいかなかった時、どこで調整しますか？（例：日曜の夜は空けておく）"></textarea>
+      </section>
+
+      <!-- Sheet 10 -->
+      <section id="sheet10" class="sheet">
+        <div class="sheet-header">
+          <div>
+            <span class="week-badge">Week 6</span>
+            <h1 style="margin: 0; border: none">月次ルーティン</h1>
+          </div>
+          <div class="sheet-meta">記入日: <input type="date" id="s10_date" style="width: auto"></div>
+        </div>
+
+        <h3>1. 販売目標</h3>
+        <table>
+          <tbody><tr>
+            <th>目標点数</th>
+            <td><input type="number" id="s10_goal_n"> 点</td>
+            <th>単価目安</th>
+            <td><input type="number" id="s10_goal_p"> 円</td>
+            <th>売上目標</th>
+            <td><input type="number" id="s10_goal_s"> 円</td>
+          </tr>
+        </tbody></table>
+
+        <h3>2. 月間計画</h3>
+        <table>
+          <tbody><tr>
+            <th style="width: 15%">週</th>
+            <th>メインテーマ・タスク</th>
+          </tr>
+          <tr>
+            <td>第1週</td>
+            <td><input type="text" id="s10_w1"></td>
+          </tr>
+          <tr>
+            <td>第2週</td>
+            <td><input type="text" id="s10_w2"></td>
+          </tr>
+          <tr>
+            <td>第3週</td>
+            <td><input type="text" id="s10_w3"></td>
+          </tr>
+          <tr>
+            <td>第4週</td>
+            <td><input type="text" id="s10_w4"></td>
+          </tr>
+        </tbody></table>
+
+        <h3>3. 月末振り返り</h3>
+        <label>Good（できたこと）</label>
+        <textarea id="s10_good"></textarea>
+        <label>Improve（改善点・来月の最小目標）</label>
+        <textarea id="s10_imp"></textarea>
+      </section>
+
+      <!-- Sheet 11 -->
+      <section id="sheet11" class="sheet">
+        <div class="sheet-header">
+          <div>
+            <span class="week-badge">Week 7</span>
+            <h1 style="margin: 0; border: none">命名書チェックリスト</h1>
+          </div>
+          <div class="sheet-meta">記入日: <input type="date" id="s11_date" style="width: auto"></div>
+        </div>
+
+        <div class="note">💡 信用は「ミスをしないこと」から生まれます。毎回必ずチェックしましょう。</div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px">
+          <div>
+            <h3>制作前チェック</h3>
+            <div class="checkbox-group">
+              <label class="checkbox-label"><input type="checkbox" id="s11_c1_1"> お客様情報の確認（漢字・読み）</label>
+              <label class="checkbox-label"><input type="checkbox" id="s11_c1_2"> 生年月日・出生時間の確認</label>
+              <label class="checkbox-label"><input type="checkbox" id="s11_c1_3"> 希望デザイン・サイズの確認</label>
+              <label class="checkbox-label"><input type="checkbox" id="s11_c1_4"> 納期の確認</label>
+              <label class="checkbox-label"><input type="checkbox" id="s11_c1_5"> 道具の準備（筆・墨・紙）</label>
+              <label class="checkbox-label"><input type="checkbox" id="s11_c1_6"> 心を整える</label>
+            </div>
+
+            <h3>制作中チェック</h3>
+            <div class="checkbox-group">
+              <label class="checkbox-label"><input type="checkbox" id="s11_c2_1"> 誤字脱字はないか</label>
+              <label class="checkbox-label"><input type="checkbox" id="s11_c2_2"> 墨のかすれ・飛び散り</label>
+              <label class="checkbox-label"><input type="checkbox" id="s11_c2_3"> 全体のバランス</label>
+              <label class="checkbox-label"><input type="checkbox" id="s11_c2_4"> 紙の汚れ・折れ</label>
+              <label class="checkbox-label"><input type="checkbox" id="s11_c2_5"> 落款の位置</label>
+              <label class="checkbox-label"><input type="checkbox" id="s11_c2_6"> 写真撮影（記録用）</label>
+            </div>
+          </div>
+          <div>
+            <h3>納品前チェック</h3>
+            <div class="checkbox-group">
+              <label class="checkbox-label"><input type="checkbox" id="s11_c3_1"> 完全に乾いているか</label>
+              <label class="checkbox-label"><input type="checkbox" id="s11_c3_2"> 額装のホコリ・指紋除去</label>
+              <label class="checkbox-label"><input type="checkbox" id="s11_c3_3"> 同梱物（手紙・ショップカード）</label>
+              <label class="checkbox-label"><input type="checkbox" id="s11_c3_4"> 梱包の強度・美しさ</label>
+              <label class="checkbox-label"><input type="checkbox" id="s11_c3_5"> 宛名書きの確認</label>
+              <label class="checkbox-label"><input type="checkbox" id="s11_c3_6"> 発送連絡・追跡番号</label>
+            </div>
+
+            <h3>特記事項・メモ</h3>
+            <textarea id="s11_memo" style="height: 150px"></textarea>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sheet 12 -->
+      <section id="sheet12" class="sheet">
+        <div class="sheet-header">
+          <div>
+            <span class="week-badge">Week 7</span>
+            <h1 style="margin: 0; border: none">月15点販売計画書</h1>
+          </div>
+          <div class="sheet-meta">記入日: <input type="date" id="s12_date" style="width: auto"></div>
+        </div>
+
+        <h3>1. 進捗管理</h3>
+        <div style="
+            background: var(--pink-light);
+            padding: 15px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-around;
+            font-weight: bold;
+          ">
+          <div>目標: <input type="number" id="s12_target" value="15" style="width: 60px"> 点</div>
+          <div>現在: <input type="number" id="s12_current" style="width: 60px"> 点</div>
+          <div>残り: <input type="number" id="s12_remain" style="width: 60px"> 点</div>
+        </div>
+
+        <h3>2. 集客アクション</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>チャネル</th>
+              <th>具体的にやること（数・内容）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Instagram</td>
+              <td><input type="text" id="s12_act1"></td>
+            </tr>
+            <tr>
+              <td>LINE公式</td>
+              <td><input type="text" id="s12_act2"></td>
+            </tr>
+            <tr>
+              <td>リアル・紹介</td>
+              <td><input type="text" id="s12_act3"></td>
+            </tr>
+            <tr>
+              <td>その他</td>
+              <td><input type="text" id="s12_act4"></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3>3. もし達成できなかったら（リカバー計画）</h3>
+        <label>理由の共有（なぜ届かなかった？）</label>
+        <textarea id="s12_rec1"></textarea>
+        <label>原因整理（量？質？オファー？）</label>
+        <textarea id="s12_rec2"></textarea>
+        <label>設計見直し（次はどうする？）</label>
+        <textarea id="s12_rec3"></textarea>
+      </section>
+
+      <!-- Sheet 13 -->
+      <section id="sheet13" class="sheet">
+        <div class="sheet-header">
+          <div>
+            <span class="week-badge">Week 8</span>
+            <h1 style="margin: 0; border: none">2ヶ月間学び総まとめ</h1>
+          </div>
+          <div class="sheet-meta">記入日: <input type="date" id="s13_date" style="width: auto"></div>
+        </div>
+
+        <div style="text-align: center; margin-bottom: 20px">
+          <h2 style="background: var(--pink-dark); color: white">Congratulations! 🌸</h2>
+          <p>2ヶ月間のプログラム完走、お疲れ様でした。</p>
+        </div>
+
+        <h3>1. Before &amp; After の変化</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>項目</th>
+              <th>2ヶ月前 (Before)</th>
+              <th>現在 (After)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>書の時間</td>
+              <td><input type="text" id="s13_ba1_b"></td>
+              <td><input type="text" id="s13_ba1_a"></td>
+            </tr>
+            <tr>
+              <td>プロ意識</td>
+              <td><input type="text" id="s13_ba2_b"></td>
+              <td><input type="text" id="s13_ba2_a"></td>
+            </tr>
+            <tr>
+              <td>販売・実績</td>
+              <td><input type="text" id="s13_ba3_b"></td>
+              <td><input type="text" id="s13_ba3_a"></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3>2. 学んだことベスト3</h3>
+        <input type="text" id="s13_learn1" placeholder="①">
+        <input type="text" id="s13_learn2" placeholder="②">
+        <input type="text" id="s13_learn3" placeholder="③">
+
+        <h3>3. これからも継続すること</h3>
+        <textarea id="s13_cont"></textarea>
+
+        <h3>4. Next Step（意思確認）</h3>
+        <p>これからの道をどう進みますか？</p>
+        <div style="background: var(--pink-light); padding: 20px; border-radius: 8px">
+          <div class="radio-group">
+            <label class="radio-label"><input type="radio" name="s13_next" value="step3">
+              <b>STEP3に進む</b>（認定講師・月30万を目指す）</label>
+            <label class="radio-label"><input type="radio" name="s13_next" value="hold"> <b>検討中</b>（相談したい）</label>
+            <label class="radio-label"><input type="radio" name="s13_next" value="stop"> <b>一度立ち止まる</b>（今のペースで続ける）</label>
+          </div>
+          <label>その理由や、今の正直な気持ち：</label>
+          <textarea id="s13_reason"></textarea>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      // スムーズスクロール機能のみ（シンプル版）
+      document.addEventListener('DOMContentLoaded', function() {
+        document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+          anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const targetId = this.getAttribute('href');
+            const target = document.querySelector(targetId);
+            if (target) {
+              target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+          });
+        });
+      });
+    </script>
+  
+
+</body></html>
